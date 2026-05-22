@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres:5432/simpleerp
+
+cors:
+  allowed-origins: http://localhost,http://localhost:80
+
+logging:
+  level:
+    root: INFO
+    com.simpleerp: INFO

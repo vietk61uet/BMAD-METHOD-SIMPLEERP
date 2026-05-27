@@ -2,10 +2,10 @@
 
 ## Overview
 
-This roadmap outlines the development phases for the Simple ERP system over a 10-12 week timeline, organized into 4 sprints of 2-3 weeks each.
+This roadmap outlines the development phases for the Simple ERP system over a 12-14 week timeline, organized into 4 sprints of 2-4 weeks each.
 
-**Total Estimated Effort:** 131 story points  
-**Timeline:** 10-12 weeks (2-3 week sprints)  
+**Total Estimated Effort:** 152 story points  
+**Timeline:** 12-14 weeks (2-3 week sprints)  
 **Team Size:** 2-3 developers (1 full-stack lead, 1-2 supporting)
 
 ---
@@ -55,8 +55,9 @@ This roadmap outlines the development phases for the Simple ERP system over a 10
 | 1.4 | Role-Based Access Control (Backend) | 3 | Backend |
 | 6.1 | Responsive Layout (Frontend Setup) | 3 | Frontend |
 | 6.2 | Navigation Sidebar | 3 | Frontend |
+| 8.1 | Internationalization Foundation | 5 | Frontend |
 
-**Sprint Total:** 26 points
+**Sprint Total:** 31 points
 
 **Deliverables:**
 - [ ] Working authentication API (login/logout)
@@ -64,6 +65,7 @@ This roadmap outlines the development phases for the Simple ERP system over a 10
 - [ ] Role-based access control implemented
 - [ ] Basic React app with navigation
 - [ ] Login page functional
+- [ ] Frontend i18n framework configured with English fallback
 
 **Definition of Done:**
 - User can log in via API and receive JWT token
@@ -91,8 +93,9 @@ This roadmap outlines the development phases for the Simple ERP system over a 10
 | 2.7 | Filter Employees | 3 | Frontend |
 | 6.3 | Form Validation | 3 | Frontend |
 | 6.4 | Toast Notifications | 2 | Frontend |
+| 8.2 | Language Selector and Preference Persistence | 3 | Frontend |
 
-**Sprint Total:** 35 points
+**Sprint Total:** 38 points
 
 **Deliverables:**
 - [ ] Full employee CRUD API
@@ -101,12 +104,14 @@ This roadmap outlines the development phases for the Simple ERP system over a 10
 - [ ] Employee create/edit forms
 - [ ] Employee search and filtering
 - [ ] Form validation and error handling
+- [ ] User can switch language from the application shell
 
 **Definition of Done:**
 - User can create, read, update, deactivate employees
 - Search and filter work in real-time
 - Forms validate input and show errors
 - Success/error notifications appear
+- Language preference persists after browser refresh
 
 ---
 
@@ -129,8 +134,9 @@ This roadmap outlines the development phases for the Simple ERP system over a 10
 | 3.8 | Filter Products | 3 | Frontend |
 | 6.5 | Loading States | 3 | Frontend |
 | 6.6 | Confirmation Dialogs | 2 | Frontend |
+| 8.3 | Localize Existing MVP Workflows | 8 | Frontend |
 
-**Sprint Total:** 40 points
+**Sprint Total:** 48 points
 
 **Deliverables:**
 - [ ] Full product CRUD API with vintages
@@ -139,12 +145,14 @@ This roadmap outlines the development phases for the Simple ERP system over a 10
 - [ ] Product create/edit forms
 - [ ] Product search and filtering
 - [ ] Vintage management UI
+- [ ] Product and employee workflows use translation keys
 
 **Definition of Done:**
 - User can manage products and vintages
 - Product search and filter work
 - Loading states improve perceived performance
 - Confirmation dialogs prevent accidental deletes
+- Product and employee workflows render translated UI text
 
 ---
 
@@ -165,8 +173,9 @@ This roadmap outlines the development phases for the Simple ERP system over a 10
 | 5.2 | Search Results Page | 3 | Frontend |
 | 1.1 | User Login (Frontend Polish) | 1 | Frontend |
 | 1.4 | Role-Based Access Control (Frontend) | 2 | Frontend |
+| 8.4 | Locale-Aware Formatting and Localization QA | 5 | Frontend/QA |
 
-**Sprint Total:** 27 points
+**Sprint Total:** 32 points
 
 **Deliverables:**
 - [ ] Dashboard with statistics and activity feed
@@ -174,12 +183,14 @@ This roadmap outlines the development phases for the Simple ERP system over a 10
 - [ ] Low stock alerts visible
 - [ ] Role-based UI restrictions
 - [ ] Final UI polish and bug fixes
+- [ ] Supported MVP languages pass localization QA
 
 **Definition of Done:**
 - Dashboard shows meaningful metrics
 - Global search works from any page
 - UI elements respect user roles
 - All critical bugs resolved
+- Dates, numbers, currencies, and relative timestamps follow active locale formatting
 - MVP ready for user testing
 
 ---
@@ -187,21 +198,21 @@ This roadmap outlines the development phases for the Simple ERP system over a 10
 ## Timeline Summary
 
 ```
-Week:  1    2    3    4    5    6    7    8    9    10   11   12
+Week:  1    2    3    4    5    6    7    8    9    10   11   12   13   14
        |----Sprint 0----|
             |----Sprint 1----|
                  |----Sprint 2----|
-                      |----Sprint 3----|
-                           |--Sprint 4--|
+                      |--------Sprint 3--------|
+                                   |----Sprint 4----|
 ```
 
 | Sprint | Duration | Focus | Points | Key Deliverables |
 |--------|----------|-------|--------|------------------|
 | 0 | Week 1 | Setup | N/A | Dev environment, CI/CD |
-| 1 | Weeks 2-4 | Foundation | 26 | Auth, API base, UI shell |
-| 2 | Weeks 5-7 | Employees | 35 | Employee module complete |
-| 3 | Weeks 8-10 | Products | 40 | Product module + vintages |
-| 4 | Weeks 11-12 | Dashboard | 27 | Dashboard, search, polish |
+| 1 | Weeks 2-4 | Foundation | 31 | Auth, API base, UI shell, i18n foundation |
+| 2 | Weeks 5-7 | Employees | 38 | Employee module complete, language selector |
+| 3 | Weeks 8-11 | Products | 48 | Product module + vintages, localized workflows |
+| 4 | Weeks 12-14 | Dashboard | 32 | Dashboard, search, polish, localization QA |
 
 ---
 
@@ -226,6 +237,7 @@ Week:  1    2    3    4    5    6    7    8    9    10   11   12
 | JWT implementation complexity | High | Start early in Sprint 1, use established libraries |
 | Frontend-backend integration | Medium | Daily sync, API contracts defined upfront |
 | Scope creep | High | Strict MVP definition, defer non-critical features |
+| Localization gaps | Medium | Add missing-key checks and localization QA before MVP acceptance |
 | Database performance | Low | Proper indexing, query optimization in Sprint 3 |
 | UI/UX inconsistencies | Medium | Component library (MUI/Ant Design), design review |
 
@@ -240,6 +252,7 @@ For each story to be considered complete:
 - [ ] Code reviewed and approved
 - [ ] Integrated with main branch
 - [ ] Functional testing completed
+- [ ] Localization checks completed for supported MVP languages
 - [ ] Documentation updated (if applicable)
 - [ ] No critical or high bugs open
 
@@ -258,7 +271,6 @@ For each story to be considered complete:
 - Advanced analytics dashboard
 - Integration APIs for external systems
 - Mobile app (React Native)
-- Multi-language support
 - Advanced workflow automation
 
 ---
@@ -270,7 +282,7 @@ For each story to be considered complete:
 | **MVP v0.1** | Week 4 | Auth working, basic CRUD for employees |
 | **MVP v0.5** | Week 7 | Employee module complete, product API ready |
 | **MVP v0.9** | Week 10 | Product module complete, dashboard functional |
-| **MVP v1.0** | Week 12 | All features complete, tested, documented |
+| **MVP v1.0** | Week 14 | All features complete, localized, tested, documented |
 
 ---
 

@@ -1,35 +1,26 @@
 installation:
-  version: 6.7.1
+  version: 6.8.0
   installDate: 2026-05-19T15:14:43.654Z
-  lastUpdated: 2026-05-19T15:14:43.654Z
+  lastUpdated: 2026-05-27T14:51:48.662Z
 modules:
   - name: core
-    version: 6.7.1
+    version: 6.8.0
     installDate: 2026-05-19T15:14:42.621Z
-    lastUpdated: 2026-05-19T15:14:43.644Z
+    lastUpdated: 2026-05-27T14:51:48.577Z
     source: built-in
     npmPackage: null
     repoUrl: null
   - name: bmm
-    version: 6.7.1
+    version: 6.8.0
     installDate: 2026-05-19T15:14:42.595Z
-    lastUpdated: 2026-05-19T15:14:43.645Z
+    lastUpdated: 2026-05-27T14:51:48.597Z
     source: built-in
     npmPackage: null
     repoUrl: null
-  - name: tea
-    version: v1.18.0
-    installDate: 2026-05-19T15:14:42.934Z
-    lastUpdated: 2026-05-19T15:14:43.646Z
-    source: external
-    npmPackage: bmad-method-test-architecture-enterprise
-    repoUrl: https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise
-    channel: stable
-    sha: 34a242c1379a1fdb4b812b4dc94f52df764341bb
   - name: bmb
     version: v1.8.1
     installDate: 2026-05-19T15:14:43.001Z
-    lastUpdated: 2026-05-19T15:14:43.648Z
+    lastUpdated: 2026-05-27T14:51:48.609Z
     source: external
     npmPackage: bmad-builder
     repoUrl: https://github.com/bmad-code-org/bmad-builder
@@ -38,38 +29,20 @@ modules:
   - name: automator
     version: main
     installDate: 2026-05-19T15:14:43.064Z
-    lastUpdated: 2026-05-19T15:14:43.649Z
+    lastUpdated: 2026-05-27T14:51:48.623Z
     source: external
     npmPackage: bmad-story-automator
     repoUrl: https://github.com/bmad-code-org/bmad-automator
     channel: next
-    sha: 33601b9757383c526d120f112a03190f0c990762
+    sha: 8176f31ea0b9042ae92a3a1e792b87f01c4a78e4
   - name: cis
     version: v0.2.1
     installDate: 2026-05-19T15:14:43.083Z
-    lastUpdated: 2026-05-19T15:14:43.651Z
+    lastUpdated: 2026-05-27T14:51:48.662Z
     source: external
     npmPackage: bmad-creative-intelligence-suite
     repoUrl: https://github.com/bmad-code-org/bmad-module-creative-intelligence-suite
     channel: stable
     sha: 07a8dd03d196a762f21c241d985293fe5b0f90e7
-  - name: gds
-    version: v0.5.0
-    installDate: 2026-05-19T15:14:43.221Z
-    lastUpdated: 2026-05-19T15:14:43.652Z
-    source: external
-    npmPackage: bmad-game-dev-studio
-    repoUrl: https://github.com/bmad-code-org/bmad-module-game-dev-studio.git
-    channel: stable
-    sha: 9dcd12538accc0f80a895841c2a19da5d362a6d6
-  - name: wds
-    version: v0.4.2
-    installDate: 2026-05-19T15:14:43.531Z
-    lastUpdated: 2026-05-19T15:14:43.654Z
-    source: external
-    npmPackage: bmad-wds
-    repoUrl: https://github.com/bmad-code-org/bmad-method-wds-expansion
-    channel: stable
-    sha: 02dd2ffec3d8cd99fe0b861f2a2fca24061c5eb7
 ides:
-  - command-code
+  - codex

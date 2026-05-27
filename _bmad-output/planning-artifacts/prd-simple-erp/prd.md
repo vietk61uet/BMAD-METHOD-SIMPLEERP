@@ -39,6 +39,7 @@ Replace scattered spreadsheets and disconnected tools with a centralized, secure
 | UG-02 | Efficiently manage product catalog and track vintages | High |
 | UG-03 | Access business insights through dashboard statistics | Medium |
 | UG-04 | Work securely with role-appropriate access | High |
+| UG-05 | Use the ERP interface in a preferred supported language | High |
 
 ---
 
@@ -147,6 +148,18 @@ Replace scattered spreadsheets and disconnected tools with a centralized, secure
 | FR-UI-06 | Toast notifications for actions (success/error) | Medium | Auto-dismiss after 5 seconds |
 | FR-UI-07 | Confirmation dialogs for destructive actions | High | Delete, deactivate confirmations |
 | FR-UI-08 | Dark/light mode toggle | Low | Nice-to-have for MVP |
+| FR-UI-09 | Language selector available from the authenticated application shell | High | User preference persists across sessions |
+
+### 4.7 Internationalization & Localization
+
+| ID | Requirement | Priority | Notes |
+|----|-------------|----------|-------|
+| FR-I18N-01 | System must support multiple UI languages for MVP | High | English plus at least one additional configured language |
+| FR-I18N-02 | All navigation labels, buttons, headings, form labels, validation messages, empty states, toast messages, and confirmation dialogs must use translation keys instead of hardcoded display text | High | Applies to authentication, employee, product, dashboard, search, and settings workflows |
+| FR-I18N-03 | Users must be able to switch language from the application shell without logging out | High | Selected language applies immediately to visible UI text |
+| FR-I18N-04 | User language preference must persist across sessions | Medium | Store in frontend preference initially; backend user preference may be added if user profile settings are implemented |
+| FR-I18N-05 | Dates, numbers, currencies, and relative timestamps must be formatted according to the active locale | Medium | Product pricing, dashboard metrics, hire dates, production/expiry dates, activity timestamps |
+| FR-I18N-06 | Missing translations must fall back to English and be detectable during testing | Medium | Prevent blank UI labels in production |
 
 ---
 
@@ -195,6 +208,14 @@ Replace scattered spreadsheets and disconnected tools with a centralized, secure
 | Firefox | Last 2 versions |
 | Safari | Last 2 versions |
 | Edge | Last 2 versions |
+
+### 5.6 Localization Quality
+
+| ID | Requirement | Target |
+|----|-------------|--------|
+| NFR-L10N-01 | Translation coverage for MVP UI strings | 100% for supported MVP languages |
+| NFR-L10N-02 | Language switch response time | Visible UI updates in < 1 second |
+| NFR-L10N-03 | Layout resilience for translated text | No clipped labels, overlapping controls, or broken table actions at supported viewport widths |
 
 ---
 
@@ -256,6 +277,7 @@ Replace scattered spreadsheets and disconnected tools with a centralized, secure
 | User adoption rate | N/A | > 80% active weekly | Analytics |
 | System uptime | N/A | > 99.5% | Monitoring |
 | Page load time | N/A | < 3 seconds | Performance testing |
+| Translation coverage | N/A | 100% of MVP UI strings translated for supported languages | Localization QA |
 
 ---
 
@@ -263,6 +285,7 @@ Replace scattered spreadsheets and disconnected tools with a centralized, secure
 
 ### 8.1 Technology Stack
 - **Frontend:** React 18+ with TypeScript
+- **Internationalization:** i18next / react-i18next or equivalent React i18n library
 - **State Management:** React Query / Zustand
 - **UI Framework:** Material-UI or Ant Design
 - **Backend:** Spring Boot 3.x with Java 17+
@@ -284,13 +307,14 @@ Replace scattered spreadsheets and disconnected tools with a centralized, secure
 3. **[ASSUMPTION]** Should product vintage tracking include full version history or just current + previous?
 4. **[ASSUMPTION]** Is email-based password reset required for MVP?
 5. **[ASSUMPTION]** Should the dashboard include real-time updates (WebSocket) or polling?
+6. **[ASSUMPTION]** Which additional language or languages must launch with MVP?
+7. **[ASSUMPTION]** Should language preference be stored only in the browser for MVP or persisted on the user profile via backend API?
 
 ---
 
 ## 10. Out of Scope (MVP)
 
 - Mobile app (responsive web only)
-- Multi-language support (English only)
 - Advanced reporting with custom report builder
 - Integration with external systems (accounting, payroll)
 - Advanced workflow automation
@@ -313,7 +337,6 @@ Replace scattered spreadsheets and disconnected tools with a centralized, secure
 - Advanced analytics dashboard
 - Integration APIs for external systems
 - Mobile app
-- Multi-language support
 - Advanced workflow automation
 
 ---

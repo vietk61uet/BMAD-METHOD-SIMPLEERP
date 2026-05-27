@@ -11,6 +11,7 @@
 | EPIC-005 | Search & Discovery | High | Not Started |
 | EPIC-006 | UI/UX Foundation | High | Not Started |
 | EPIC-007 | API & Backend Foundation | Critical | Not Started |
+| EPIC-008 | Internationalization & Localization | High | Not Started |
 
 ---
 
@@ -725,6 +726,88 @@
 
 ---
 
+## Epic 8: Internationalization & Localization
+**Priority:** High  
+**Goal:** Enable users to operate the ERP interface in multiple supported languages
+
+### Stories
+
+#### Story 8.1: Internationalization Foundation
+**As a** developer  
+**I want to** add an i18n framework and translation resource structure  
+**So that** UI text can be translated consistently across the application
+
+**Acceptance Criteria:**
+- [ ] React i18n library configured in the frontend application
+- [ ] Translation resources organized by locale and namespace
+- [ ] English translation file established as the fallback locale
+- [ ] Missing translation keys fall back to English
+- [ ] Build or test step detects missing required translation keys
+- [ ] Existing authenticated application shell uses translation keys for navigation and common actions
+
+**Technical Notes:**
+- Recommended library: i18next with react-i18next
+- Use namespaces aligned to app areas: common, auth, employees, products, dashboard, search
+
+**Estimation:** 5 points
+
+---
+
+#### Story 8.2: Language Selector and Preference Persistence
+**As a** user  
+**I want to** choose my preferred language  
+**So that** I can use the ERP in a language I understand
+
+**Acceptance Criteria:**
+- [ ] Language selector available from the application shell
+- [ ] Supported languages are displayed using native language names
+- [ ] Switching language updates visible UI text without logout
+- [ ] Selected language persists after browser refresh
+- [ ] Selected language is restored on next login from the same browser
+- [ ] Unsupported or missing locale values fall back to English
+
+**Technical Notes:**
+- Store language preference in frontend storage for MVP
+- Backend user-profile persistence can be added later if profile settings are introduced
+
+**Estimation:** 3 points
+
+---
+
+#### Story 8.3: Localize Existing MVP Workflows
+**As a** user  
+**I want to** see translated text across core ERP workflows  
+**So that** the application feels consistent in my selected language
+
+**Acceptance Criteria:**
+- [ ] Login, logout, and authentication error messages are localized
+- [ ] Employee list, detail, create, and edit screens are localized
+- [ ] Product list, detail, create, edit, and vintage screens are localized
+- [ ] Dashboard cards, activity feed, low-stock alerts, and quick search are localized
+- [ ] Global search and search results screens are localized
+- [ ] Form validation, toast notifications, loading states, empty states, and confirmation dialogs are localized
+
+**Estimation:** 8 points
+
+---
+
+#### Story 8.4: Locale-Aware Formatting and Localization QA
+**As a** user  
+**I want to** see dates, numbers, currencies, and relative timestamps formatted for my selected locale  
+**So that** business data is easy to interpret
+
+**Acceptance Criteria:**
+- [ ] Dates use active locale formatting across employee, product, vintage, and activity views
+- [ ] Currency and number formatting use active locale conventions
+- [ ] Relative timestamps in activity feed use active locale text
+- [ ] Tables, forms, buttons, and dialogs remain usable with longer translated labels
+- [ ] Localization QA checklist covers supported MVP languages
+- [ ] No untranslated keys are visible in production UI
+
+**Estimation:** 5 points
+
+---
+
 ## Summary
 
 ### Story Count by Epic
@@ -738,14 +821,15 @@
 | EPIC-005: Search | 2 | 8 |
 | EPIC-006: UI/UX Foundation | 6 | 18 |
 | EPIC-007: API & Backend | 7 | 34 |
-| **TOTAL** | **38** | **131** |
+| EPIC-008: Internationalization & Localization | 4 | 21 |
+| **TOTAL** | **42** | **152** |
 
 ### Priority Breakdown
 
 | Priority | Stories | Points |
 |----------|---------|--------|
 | Critical | 19 | 76 |
-| High | 19 | 55 |
+| High | 23 | 76 |
 
 ---
 

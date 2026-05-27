@@ -30,6 +30,7 @@ This document defines the technical architecture for the Simple ERP system, a we
 | Database | PostgreSQL 14+ | ACID compliance, JSON support, extensible |
 | Authentication | JWT (stateless) | Scalable, works well with SPA architecture |
 | UI Library | Material-UI v5 | Modern design system, accessibility, theming |
+| Internationalization | i18next + react-i18next | Mature React ecosystem, namespace support, fallback handling |
 | State Management | React Query + Zustand | Server state + client state separation |
 | Deployment | Docker Compose | Simple containerization for MVP |
 
@@ -116,6 +117,7 @@ This document defines the technical architecture for the Simple ERP system, a we
 | Routing | React Router | 6.x | SPA navigation |
 | Forms | React Hook Form | 7.x | Form handling |
 | Validation | Zod | 3.x | Schema validation |
+| Internationalization | i18next + react-i18next | 23.x / 13.x | Translation resources, locale switching |
 | HTTP Client | Axios | 1.x | API communication |
 | Testing | Vitest | 1.x | Unit testing |
 | E2E Testing | Playwright | 1.x | End-to-end testing |
@@ -177,6 +179,9 @@ simple-erp-frontend/
 │   │   ├── formatters.ts
 │   │   ├── validators.ts
 │   │   └── constants.ts
+│   ├── i18n/                   # Localization setup and resources
+│   │   ├── index.ts
+│   │   └── locales/
 │   ├── theme/                  # MUI theme configuration
 │   │   └── index.ts
 │   ├── App.tsx

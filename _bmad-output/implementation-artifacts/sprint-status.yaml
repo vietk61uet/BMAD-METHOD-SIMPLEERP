@@ -55,5 +55,10 @@ development_status:
   7-5-rest-api-endpoints-products: backlog
   7-6-rest-api-endpoints-dashboard: backlog
   7-7-error-handling-and-logging: backlog
+  epic-8: backlog
+  8-1-internationalization-foundation: backlog
+  8-2-language-selector-and-preference-persistence: backlog
+  8-3-localize-existing-mvp-workflows: backlog
+  8-4-locale-aware-formatting-and-localization-qa: backlog
 
-last_updated: 2026-05-22
+last_updated: 2026-05-27

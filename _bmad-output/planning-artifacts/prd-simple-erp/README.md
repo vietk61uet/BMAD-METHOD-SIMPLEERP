@@ -10,15 +10,15 @@ This folder contains all planning and specification documents for the Simple ERP
 |----------|-------------|
 | [prd.md](./prd.md) | Product Requirements Document - comprehensive requirements, features, and specifications |
 | [database-schema.md](./database-schema.md) | PostgreSQL database schema with tables, relationships, and DDL |
-| [epics-and-stories.md](./epics-and-stories.md) | 38 user stories organized into 7 epics with acceptance criteria |
-| [development-roadmap.md](./development-roadmap.md) | 12-week development plan with 4 sprints |
+| [epics-and-stories.md](./epics-and-stories.md) | 42 user stories organized into 8 epics with acceptance criteria |
+| [development-roadmap.md](./development-roadmap.md) | 14-week development plan with 4 sprints |
 | [../architecture.md](../architecture.md) | Complete technical architecture - frontend, backend, database, deployment |
 
 ## Quick Stats
 
-- **Total Stories:** 38
-- **Total Story Points:** 131
-- **Timeline:** 10-12 weeks (2-3 week sprints)
+- **Total Stories:** 42
+- **Total Story Points:** 152
+- **Timeline:** 12-14 weeks (2-4 week sprints)
 - **Team Size:** 2-3 developers
 
 ## Project Structure
@@ -47,6 +47,7 @@ simple-erp/
 - **Database:** PostgreSQL 14+
 - **Authentication:** JWT-based
 - **UI Library:** Material-UI or Ant Design
+- **Internationalization:** i18next / react-i18next or equivalent React i18n library
 
 ---
 

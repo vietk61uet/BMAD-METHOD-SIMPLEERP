@@ -1,6 +1,12 @@
 # Story 2.5: Deactivate/Activate Employee
 
-Status: ready-for-dev
+## Correct Course Notice
+
+- Last Updated: 2026-06-03 17:07 +07:00
+- Updated By: BMAD Correct Course
+- Change: This story should pause until `7-8-basic-authentication-conversion.md` is implemented. Bearer/JWT test examples are superseded; use Basic auth credentials or Spring Security test support for protected endpoint tests.
+
+Status: backlog
 
 ## Story
 

@@ -1,10 +1,21 @@
 # Simple ERP - Development Roadmap
 
+## Metadata
+
+- Last Updated: 2026-06-03 17:07 +07:00
+- Updated By: BMAD Correct Course
+
+## Change Log
+
+| Date | Change | Author |
+|------|--------|--------|
+| 2026-06-03 | Replaced JWT roadmap items with Basic authentication conversion work | BMAD Correct Course |
+
 ## Overview
 
 This roadmap outlines the development phases for the Simple ERP system over a 12-14 week timeline, organized into 4 sprints of 2-4 weeks each.
 
-**Total Estimated Effort:** 152 story points  
+**Total Estimated Effort:** 157 story points  
 **Timeline:** 12-14 weeks (2-3 week sprints)  
 **Team Size:** 2-3 developers (1 full-stack lead, 1-2 supporting)
 
@@ -47,10 +58,11 @@ This roadmap outlines the development phases for the Simple ERP system over a 12
 |----|-------|--------|-------|
 | 7.1 | Database Setup | 3 | Backend |
 | 7.2 | Spring Boot Project Setup | 2 | Backend |
-| 7.3 | JWT Authentication Implementation | 5 | Backend |
+| 7.3 | Basic Authentication Implementation | 5 | Backend |
+| 7.8 | Convert JWT Authentication to Basic Authentication | 5 | Backend/Frontend |
 | 7.7 | Error Handling & Logging | 3 | Backend |
 | 1.1 | User Login (Backend) | 2 | Backend |
-| 1.2 | JWT Token Management (Backend) | 1 | Backend |
+| 1.2 | Basic Authentication Request Handling (Backend) | 1 | Backend |
 | 1.3 | User Logout (Backend) | 1 | Backend |
 | 1.4 | Role-Based Access Control (Backend) | 3 | Backend |
 | 6.1 | Responsive Layout (Frontend Setup) | 3 | Frontend |
@@ -61,14 +73,14 @@ This roadmap outlines the development phases for the Simple ERP system over a 12
 
 **Deliverables:**
 - [ ] Working authentication API (login/logout)
-- [ ] JWT token system operational
+- [ ] Basic authentication system operational
 - [ ] Role-based access control implemented
 - [ ] Basic React app with navigation
 - [ ] Login page functional
 - [ ] Frontend i18n framework configured with English fallback
 
 **Definition of Done:**
-- User can log in via API and receive JWT token
+- User can log in via API and receive user details without JWT issuance
 - Frontend login page authenticates with backend
 - Protected routes require authentication
 - RBAC middleware enforces permissions
@@ -234,7 +246,7 @@ Week:  1    2    3    4    5    6    7    8    9    10   11   12   13   14
 
 | Risk | Impact | Mitigation |
 |------|--------|------------|
-| JWT implementation complexity | High | Start early in Sprint 1, use established libraries |
+| Basic auth credential handling | High | Require HTTPS, avoid unnecessary credential persistence, security review |
 | Frontend-backend integration | Medium | Daily sync, API contracts defined upfront |
 | Scope creep | High | Strict MVP definition, defer non-critical features |
 | Localization gaps | Medium | Add missing-key checks and localization QA before MVP acceptance |

@@ -1,5 +1,11 @@
 # Story 1.4: Role-Based Access Control
 
+## Correct Course Notice
+
+- Last Updated: 2026-06-03 17:07 +07:00
+- Updated By: BMAD Correct Course
+- Change: JWT role-claim references in this completed story are superseded. RBAC must remain server-enforced through Spring Security user details/authorities under HTTP Basic authentication.
+
 Status: done
 
 ## Story

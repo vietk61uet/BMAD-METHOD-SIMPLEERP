@@ -1,5 +1,11 @@
 # Story 1.3: User Logout
 
+## Correct Course Notice
+
+- Last Updated: 2026-06-03 17:07 +07:00
+- Updated By: BMAD Correct Course
+- Change: JWT token invalidation language in this completed story is superseded. Logout now means clearing frontend user/Basic credential state and redirecting to login.
+
 Status: done
 
 ## Story

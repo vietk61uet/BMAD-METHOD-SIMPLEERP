@@ -2,10 +2,21 @@
 title: "Simple ERP - Product Requirements Document"
 status: draft
 created: 2026-05-19
-updated: 2026-05-19
+updated: 2026-06-03
 ---
 
 # Simple ERP - Product Requirements Document
+
+## Metadata
+
+- Last Updated: 2026-06-03 17:07 +07:00
+- Updated By: BMAD Correct Course
+
+## Change Log
+
+| Date | Change | Author |
+|------|--------|--------|
+| 2026-06-03 | Replaced JWT authentication requirements with HTTP Basic authentication requirements | BMAD Correct Course |
 
 ## 1. Overview
 
@@ -72,11 +83,11 @@ Replace scattered spreadsheets and disconnected tools with a centralized, secure
 
 | ID | Requirement | Priority | Notes |
 |----|-------------|----------|-------|
-| FR-AUTH-01 | Users must authenticate using JWT-based secure login | High | Token-based, stateless authentication |
+| FR-AUTH-01 | Users must authenticate using HTTP Basic authentication over HTTPS | High | Username/password credentials sent in Authorization header for protected API requests |
 | FR-AUTH-02 | System must support role-based access control (RBAC) | High | At minimum: Admin, Manager, Viewer roles |
 | FR-AUTH-03 | Passwords must be encrypted using industry-standard hashing | High | bcrypt or Argon2 |
-| FR-AUTH-04 | Sessions must expire after configurable timeout | Medium | Default: 24 hours |
-| FR-AUTH-05 | Users must be able to logout and invalidate their token | Medium | Client-side token deletion + server blacklist optional |
+| FR-AUTH-04 | Authenticated client state must be cleared on logout or authentication failure | Medium | No JWT/session token is issued for MVP Basic auth |
+| FR-AUTH-05 | Users must be able to logout from the frontend application shell | Medium | Client clears stored user/credential state and redirects to login |
 
 ### 4.2 Employee Management
 
@@ -178,7 +189,7 @@ Replace scattered spreadsheets and disconnected tools with a centralized, secure
 
 | ID | Requirement | Notes |
 |----|-------------|-------|
-| NFR-SEC-01 | All API endpoints protected by JWT authentication | Except login/register |
+| NFR-SEC-01 | All API endpoints protected by HTTP Basic authentication over HTTPS | Public endpoints limited to login/health where applicable |
 | NFR-SEC-02 | HTTPS only for all communications | TLS 1.2+ |
 | NFR-SEC-03 | Input validation and sanitization | Prevent XSS, SQL injection |
 | NFR-SEC-04 | Rate limiting on authentication endpoints | Prevent brute force |
@@ -289,7 +300,7 @@ Replace scattered spreadsheets and disconnected tools with a centralized, secure
 - **State Management:** React Query / Zustand
 - **UI Framework:** Material-UI or Ant Design
 - **Backend:** Spring Boot 3.x with Java 17+
-- **Security:** Spring Security with JWT
+- **Security:** Spring Security with HTTP Basic authentication
 - **Database:** PostgreSQL 14+
 - **API:** RESTful JSON API
 

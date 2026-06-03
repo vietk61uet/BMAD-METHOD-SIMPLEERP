@@ -13,9 +13,21 @@ date: 2026-05-19
 
 **Version:** 1.0  
 **Status:** Final  
-**Last Updated:** 2026-05-19
+**Last Updated:** 2026-06-03 17:07 +07:00
+**Updated By:** BMAD Correct Course
 
 ---
+
+## Metadata
+
+- Last Updated: 2026-06-03 17:07 +07:00
+- Updated By: BMAD Correct Course
+
+## Change Log
+
+| Date | Change | Author |
+|------|--------|--------|
+| 2026-06-03 | Replaced JWT architecture guidance with HTTP Basic authentication guidance | BMAD Correct Course |
 
 ## 1. Executive Summary
 
@@ -28,7 +40,7 @@ This document defines the technical architecture for the Simple ERP system, a we
 | Frontend Framework | React 18 + TypeScript | Component-based, strong ecosystem, type safety |
 | Backend Framework | Spring Boot 3.x | Mature, secure, excellent for REST APIs |
 | Database | PostgreSQL 14+ | ACID compliance, JSON support, extensible |
-| Authentication | JWT (stateless) | Scalable, works well with SPA architecture |
+| Authentication | HTTP Basic authentication over HTTPS | Simpler MVP security model requested for the web application; avoids token issuance and refresh handling |
 | UI Library | Material-UI v5 | Modern design system, accessibility, theming |
 | Internationalization | i18next + react-i18next | Mature React ecosystem, namespace support, fallback handling |
 | State Management | React Query + Zustand | Server state + client state separation |
@@ -75,7 +87,7 @@ This document defines the technical architecture for the Simple ERP system, a we
 │              ┌───────────┴───────────┐                         │
 │              │   Spring Boot (Backend) │                         │
 │              │   - REST API            │                         │
-│              │   - JWT Security        │                         │
+│              │   - Basic Auth Security │                         │
 │              │   - Validation          │                         │
 │              └───────────┬───────────┘                         │
 └──────────────────────────┼─────────────────────────────────────┘
@@ -241,11 +253,11 @@ const api = axios.create({
   },
 });
 
-// Request interceptor - add JWT token
+// Request interceptor - add Basic auth credentials
 api.interceptors.request.use((config) => {
-  const token = useAuthStore.getState().token;
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
+  const credentials = useAuthStore.getState().basicCredentials;
+  if (credentials) {
+    config.headers.Authorization = `Basic ${credentials}`;
   }
   return config;
 });
@@ -398,7 +410,7 @@ simple-erp-backend/
 **Authentication Flow:**
 ```
 ┌─────────┐     ┌─────────────┐     ┌─────────────┐     ┌─────────┐
-│ Client  │────▶│ Auth Filter │────▶│ JWT Provider│────▶│ Database│
+│ Client  │────▶│ Basic Auth  │────▶│ UserDetails │────▶│ Database│
 └─────────┘     └─────────────┘     └─────────────┘     └─────────┘
      │                │                  │                │
      │ Login Request  │                  │                │
@@ -414,17 +426,17 @@ simple-erp-backend/
      │                │                  │ User Details   │
      │                │                  │                │
      │                │◀─────────────────│                │
-     │                │ JWT Token        │                │
+     │                │ User Details     │                │
      │◀───────────────│                  │                │
      │ Token Response │                  │                │
 ```
 
-**JWT Configuration:**
+**Basic Authentication Configuration:**
 ```yaml
-jwt:
-  secret: ${JWT_SECRET:your-256-bit-secret-key-here-minimum-32-characters}
-  expiration: 86400000  # 24 hours in milliseconds
-  issuer: simple-erp
+security:
+  authentication: basic
+  password-hashing: bcrypt
+  https-required: true
 ```
 
 **Role-Based Access Control:**
@@ -448,9 +460,8 @@ jwt:
 
 **Authentication:**
 ```
-POST   /api/auth/login              # Authenticate, receive JWT
-POST   /api/auth/logout             # Invalidate token (client-side)
-POST   /api/auth/refresh            # Refresh token (optional)
+POST   /api/auth/login              # Validate credentials, return user profile/roles
+POST   /api/auth/logout             # Optional no-op; frontend clears credential state
 GET    /api/auth/me                 # Get current user
 ```
 
@@ -596,7 +607,6 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/simpleerp
       SPRING_DATASOURCE_USERNAME: erpuser
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
-      JWT_SECRET: ${JWT_SECRET}
     ports:
       - "8080:8080"
     depends_on:
@@ -616,11 +626,11 @@ volumes:
 
 ### 6.2 Environment Configuration
 
-| Environment | Database | JWT Secret | CORS |
-|-------------|----------|------------|------|
-| Development | Local PostgreSQL | dev-secret | localhost:5173 |
-| Staging | RDS / Cloud SQL | staging-secret | staging domain |
-| Production | RDS / Cloud SQL | strong-secret | production domain |
+| Environment | Database | Authentication | CORS |
+|-------------|----------|----------------|------|
+| Development | Local PostgreSQL | Basic auth over local HTTPS/dev proxy where available | localhost:5173 |
+| Staging | RDS / Cloud SQL | Basic auth over HTTPS | staging domain |
+| Production | RDS / Cloud SQL | Basic auth over HTTPS | production domain |
 
 ---
 
@@ -660,8 +670,8 @@ volumes:
 ## 8. Security Considerations
 
 ### 8.1 Authentication & Authorization
-- JWT with secure secret (256-bit minimum)
-- Token expiration (24 hours)
+- HTTP Basic authentication over HTTPS
+- Client credential state cleared on logout and 401 responses
 - Role-based access control
 - Password hashing (BCrypt, strength 12)
 
@@ -670,7 +680,7 @@ volumes:
 - Input validation on all endpoints
 - SQL injection prevention (parameterized queries)
 - XSS protection (React escaping, CSP headers)
-- CSRF protection (not needed for JWT)
+- CSRF protection evaluated for any browser stateful flows; Basic auth API calls must use HTTPS
 
 ### 8.3 Infrastructure Security
 - Non-root Docker containers
@@ -729,7 +739,7 @@ main (production)
 | 2026-05-19 | React over Vue/Angular | Frontend framework | Larger ecosystem, more hiring pool |
 | 2026-05-19 | Spring Boot over Node.js | Backend framework | Team expertise, enterprise features |
 | 2026-05-19 | PostgreSQL over MySQL | Database | Better JSON support, extensibility |
-| 2026-05-19 | JWT over Session | Authentication | Stateless, scales better |
+| 2026-06-03 | Basic authentication over JWT | Authentication | Stakeholder-requested MVP authentication strategy |
 | 2026-05-19 | Material-UI over Ant Design | UI library | Better TypeScript support |
 | 2026-05-19 | React Query over Redux | Server state | Purpose-built for server state |
 | 2026-05-19 | Zustand over Redux | Client state | Simpler, less boilerplate |
@@ -741,7 +751,7 @@ main (production)
 
 | Risk | Impact | Likelihood | Mitigation |
 |------|--------|------------|------------|
-| JWT implementation flaws | High | Low | Use established library, security review |
+| Basic auth credential exposure | High | Medium | Require HTTPS, avoid token-like persistence, clear client credential state on logout |
 | Database performance | Medium | Medium | Proper indexing, query optimization |
 | Frontend bundle size | Medium | Medium | Code splitting, lazy loading |
 | Security vulnerabilities | High | Low | Dependency scanning, code review |
@@ -767,4 +777,4 @@ main (production)
 
 *Document Version: 1.0*  
 *Status: Final*  
-*Last Updated: 2026-05-19*
+*Last Updated: 2026-06-03*

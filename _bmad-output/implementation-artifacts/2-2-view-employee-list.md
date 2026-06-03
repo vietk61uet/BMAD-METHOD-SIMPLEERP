@@ -1,5 +1,11 @@
 # Story 2.2: View Employee List
 
+## Correct Course Notice
+
+- Last Updated: 2026-06-03 17:07 +07:00
+- Updated By: BMAD Correct Course
+- Change: Bearer/JWT test setup references in this completed story are superseded by approved story `7-8-basic-authentication-conversion.md`. Future protected endpoint tests must use Basic auth credentials or Spring Security test support.
+
 Status: done
 
 ## Story

@@ -1,5 +1,11 @@
 # Story 1.2: JWT Token Management
 
+## Correct Course Notice
+
+- Last Updated: 2026-06-03 17:07 +07:00
+- Updated By: BMAD Correct Course
+- Change: This story is superseded by Basic Authentication Request Handling and approved story `7-8-basic-authentication-conversion.md`. Future protected requests must use HTTP Basic authentication over HTTPS, not JWT token management.
+
 Status: done
 
 ## Story

@@ -1,5 +1,16 @@
 # Simple ERP - Project Documentation
 
+## Metadata
+
+- Last Updated: 2026-06-03 17:07 +07:00
+- Updated By: BMAD Correct Course
+
+## Change Log
+
+| Date | Change | Author |
+|------|--------|--------|
+| 2026-06-03 | Updated authentication decision from JWT to HTTP Basic authentication | BMAD Correct Course |
+
 ## Overview
 
 This folder contains all planning and specification documents for the Simple ERP project.
@@ -16,8 +27,8 @@ This folder contains all planning and specification documents for the Simple ERP
 
 ## Quick Stats
 
-- **Total Stories:** 42
-- **Total Story Points:** 152
+- **Total Stories:** 43
+- **Total Story Points:** 157
 - **Timeline:** 12-14 weeks (2-4 week sprints)
 - **Team Size:** 2-3 developers
 
@@ -45,7 +56,7 @@ simple-erp/
 - **Frontend:** React 18+ with TypeScript
 - **Backend:** Spring Boot 3.x with Java 17+
 - **Database:** PostgreSQL 14+
-- **Authentication:** JWT-based
+- **Authentication:** HTTP Basic authentication over HTTPS
 - **UI Library:** Material-UI or Ant Design
 - **Internationalization:** i18next / react-i18next or equivalent React i18n library
 

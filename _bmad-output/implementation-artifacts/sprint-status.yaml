@@ -20,7 +20,7 @@ development_status:
   2-2-view-employee-list: done
   2-3-view-employee-details: done
   2-4-edit-employee: backlog
-  2-5-deactivate-activate-employee: ready-for-dev
+  2-5-deactivate-activate-employee: backlog
   2-6-search-employees: backlog
   2-7-filter-employees: backlog
   epic-3: backlog
@@ -51,6 +51,7 @@ development_status:
   7-1-database-setup: done
   7-2-spring-boot-project-setup: done
   7-3-jwt-authentication-implementation: done
+  7-8-basic-authentication-conversion: ready-for-dev
   7-4-rest-api-endpoints-employees: backlog
   7-5-rest-api-endpoints-products: backlog
   7-6-rest-api-endpoints-dashboard: backlog
@@ -61,4 +62,4 @@ development_status:
   8-3-localize-existing-mvp-workflows: backlog
   8-4-locale-aware-formatting-and-localization-qa: backlog
 
-last_updated: 2026-05-27
+last_updated: 2026-06-03

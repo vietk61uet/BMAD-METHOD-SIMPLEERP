@@ -1,5 +1,16 @@
 # Simple ERP - Epics and User Stories
 
+## Metadata
+
+- Last Updated: 2026-06-03 17:07 +07:00
+- Updated By: BMAD Correct Course
+
+## Change Log
+
+| Date | Change | Author |
+|------|--------|--------|
+| 2026-06-03 | Replaced JWT stories with Basic authentication story guidance and added conversion story | BMAD Correct Course |
+
 ## Epic Overview
 
 | Epic ID | Title | Priority | Status |
@@ -29,35 +40,35 @@
 **Acceptance Criteria:**
 - [ ] Login form accepts username and password
 - [ ] System validates credentials against database
-- [ ] On success, system returns JWT token
-- [ ] Token is stored securely in frontend
+- [ ] On success, system returns current user details and roles; no JWT is issued
+- [ ] Frontend stores authenticated user state and approved Basic auth credential material
 - [ ] User is redirected to dashboard on successful login
 - [ ] Error message shown for invalid credentials
 - [ ] Password is never transmitted or stored in plain text
 
 **Technical Notes:**
 - POST /api/auth/login endpoint
-- JWT token with 24-hour expiration
+- Protected API requests include HTTP Basic Authorization header over HTTPS
 - bcrypt password verification
 
 **Estimation:** 3 points
 
 ---
 
-#### Story 1.2: JWT Token Management
+#### Story 1.2: Basic Authentication Request Handling
 **As a** logged-in user  
-**I want to** have my session maintained via JWT  
+**I want to** have authenticated API requests use Basic authentication  
 **So that** I don't need to log in repeatedly
 
 **Acceptance Criteria:**
-- [ ] Token is included in all API request headers
-- [ ] Token automatically refreshes before expiration (optional for MVP)
-- [ ] User is redirected to login when token expires
-- [ ] Token is cleared on logout
-- [ ] Backend validates token on every protected request
+- [ ] Basic Authorization header is included in protected API requests after login
+- [ ] No JWT or refresh token is issued for MVP
+- [ ] User is redirected to login on 401 authentication failures
+- [ ] Client credential state is cleared on logout
+- [ ] Backend validates Basic credentials on every protected request
 
 **Technical Notes:**
-- Axios interceptor for token injection
+- Axios interceptor for Basic Authorization header injection
 - 401 handling with redirect to login
 
 **Estimation:** 2 points
@@ -71,7 +82,7 @@
 
 **Acceptance Criteria:**
 - [ ] Logout button available in navigation
-- [ ] Clicking logout clears token from storage
+- [ ] Clicking logout clears user and credential state
 - [ ] User is redirected to login page
 - [ ] Subsequent API calls require re-authentication
 
@@ -636,17 +647,37 @@
 
 ---
 
-#### Story 7.3: JWT Authentication Implementation
+#### Story 7.3: Basic Authentication Implementation
 **As a** developer  
-**I want to** secure API endpoints with JWT  
+**I want to** secure API endpoints with HTTP Basic authentication  
 **So that** only authenticated users access data
 
 **Acceptance Criteria:**
-- [ ] JWT token generation on login
-- [ ] JWT validation middleware/filter
+- [ ] Spring Security HTTP Basic authentication enabled for protected API routes
+- [ ] No JWT token generation, validation middleware, refresh token, or token blacklist is required for MVP
 - [ ] Protected endpoint annotation
-- [ ] Token expiration handling
-- [ ] Refresh token mechanism (optional for MVP)
+- [ ] 401 authentication failure handling
+- [ ] BCrypt password verification through UserDetailsService
+
+**Estimation:** 5 points
+
+---
+
+#### Story 7.8: Convert JWT Authentication to Basic Authentication
+**As a** developer  
+**I want to** replace JWT authentication with Basic authentication  
+**So that** implementation matches the updated authentication requirement
+
+**Acceptance Criteria:**
+- [ ] jjwt dependencies, JWT config, token provider, and JWT filter are removed or decommissioned
+- [ ] Spring Security uses HTTP Basic authentication for protected API routes
+- [ ] Password hashing remains BCrypt
+- [ ] RBAC still works for ADMIN, MANAGER, and VIEWER roles
+- [ ] Login validates credentials and returns user details/roles without issuing a token
+- [ ] Frontend request interceptor sends Basic Authorization header for protected requests
+- [ ] Logout clears authenticated user and credential state and redirects to login
+- [ ] Backend and frontend tests no longer generate or expect Bearer JWT tokens
+- [ ] Docs and environment config no longer require JWT_SECRET or JWT_EXPIRATION
 
 **Estimation:** 5 points
 
@@ -820,18 +851,18 @@
 | EPIC-004: Dashboard | 4 | 11 |
 | EPIC-005: Search | 2 | 8 |
 | EPIC-006: UI/UX Foundation | 6 | 18 |
-| EPIC-007: API & Backend | 7 | 34 |
+| EPIC-007: API & Backend | 8 | 39 |
 | EPIC-008: Internationalization & Localization | 4 | 21 |
-| **TOTAL** | **42** | **152** |
+| **TOTAL** | **43** | **157** |
 
 ### Priority Breakdown
 
 | Priority | Stories | Points |
 |----------|---------|--------|
-| Critical | 19 | 76 |
+| Critical | 20 | 81 |
 | High | 23 | 76 |
 
 ---
 
 *Document Version: 1.0*
-*Last Updated: 2026-05-19*
+*Last Updated: 2026-06-03*

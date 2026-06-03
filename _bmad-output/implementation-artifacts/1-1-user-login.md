@@ -1,5 +1,11 @@
 # Story 1.1: User Login
 
+## Correct Course Notice
+
+- Last Updated: 2026-06-03 17:07 +07:00
+- Updated By: BMAD Correct Course
+- Change: JWT-specific acceptance criteria, tasks, examples, and test guidance in this completed story are superseded by approved story `7-8-basic-authentication-conversion.md`. Future auth work must use HTTP Basic authentication over HTTPS, not Bearer JWT tokens.
+
 Status: done
 
 ## Story

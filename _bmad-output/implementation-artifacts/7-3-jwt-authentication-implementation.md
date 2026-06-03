@@ -1,5 +1,11 @@
 # Story 7.3: JWT Authentication Implementation
 
+## Correct Course Notice
+
+- Last Updated: 2026-06-03 17:07 +07:00
+- Updated By: BMAD Correct Course
+- Change: This completed JWT implementation story is superseded by approved story `7-8-basic-authentication-conversion.md`. Future auth implementation must use HTTP Basic authentication over HTTPS.
+
 Status: done
 
 ## Story

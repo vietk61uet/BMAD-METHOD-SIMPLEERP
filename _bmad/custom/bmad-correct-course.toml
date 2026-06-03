@@ -1,0 +1,22 @@
+[workflow]
+
+# ✅ General team rules
+persistent_facts = [
+  "All document updates must include metadata (Last Updated and Change Log)",
+  "All changes must clearly list affected files and summarize modifications",
+  "Outputs must be easy for team review without reading full documents"
+]
+
+# ✅ Before workflow runs
+activation_steps_prepend = [
+  "Identify all impacted files before applying changes",
+  "Ensure PRD and Architecture documents contain Metadata and Change Log sections"
+]
+
+# ✅ Before main execution starts
+activation_steps_append = [
+  "Verify that all impacted files are included in change scope"
+]
+
+# ✅ After workflow completes
+on_complete = "Generate a clear change summary listing all updated files with concise summaries for team review"

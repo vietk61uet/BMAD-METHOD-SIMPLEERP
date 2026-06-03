@@ -299,3 +299,102 @@ Activation is complete. If `activation_steps_prepend` or `activation_steps_appen
 </step>
 
 </workflow>
+
+## 🔍 Change Traceability (REQUIRED OUTPUT)
+
+For every execution, you MUST include:
+
+---
+
+### ✅ Changed Files
+
+List all modified artifacts:
+
+- PRD.md
+- architecture.md
+- any impacted files
+
+---
+
+### ✅ Change Summary per File
+
+For each file:
+
+#### PRD.md
+- Describe business-level changes
+
+#### architecture.md
+- Describe technical changes
+
+---
+
+### ✅ Impact Scope
+
+- Affected modules
+- Affected features
+- API impact (if any)
+
+---
+
+### ✅ Review Guidance
+
+Explain:
+
+- What reviewers should focus on
+- Potential risks
+- Key areas to verify
+
+## 🕒 Document Metadata Update (MANDATORY)
+
+When modifying any document (PRD, Architecture):
+
+---
+
+### ✅ MUST:
+
+1. Update metadata:
+
+- Last Updated: <current datetime>
+- Updated By: BMAD Correct Course
+
+---
+
+2. Append Change Log entry:
+
+Example:
+
+| Date | Change | Author |
+|------|--------|--------|
+| 2026-06-01 | Updated requirement X | BMAD |
+
+---
+
+### ✅ Required Structure in Document
+
+## Metadata
+
+- Last Updated: <date time>
+- Updated By: BMAD Correct Course
+
+---
+
+## Change Log
+
+- Maintain chronological list of changes
+
+---
+
+### ❗ IMPORTANT
+
+- DO NOT modify content without updating metadata
+- DO NOT skip Change Log update
+
+### Cross-File Impact Rule
+
+For any change:
+
+- Identify ALL affected files
+- Ensure all impacted documents are updated
+- Ensure consistency across documents
+
+DO NOT update only one file if others are impacted

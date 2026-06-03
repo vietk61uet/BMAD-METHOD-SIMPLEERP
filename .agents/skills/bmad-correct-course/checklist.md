@@ -286,3 +286,22 @@
 <note>Handle changes professionally as opportunities to improve the project</note>
 <note>Maintain conversation context throughout - this is collaborative work</note>
 </execution-notes>
+
+### ✅ Change Traceability
+
+- [ ] Are all modified files listed?
+- [ ] Does each file include a clear summary of changes?
+- [ ] Can a reviewer understand changes without reading full documents?
+- [ ] Are reasons for changes clearly explained?
+
+### ✅ Metadata & Timestamp
+
+- [ ] Has "Last Updated" been updated?
+- [ ] Has Change Log been updated?
+- [ ] Is the change recorded clearly in Change Log?
+
+### ✅ Review Usability
+
+- [ ] Is there a clear summary for reviewers?
+- [ ] Are key changes highlighted?
+- [ ] Are affected files grouped logically?
